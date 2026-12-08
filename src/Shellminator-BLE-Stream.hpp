@@ -46,19 +46,19 @@ SOFTWARE.
         #include "Arduino.h"
     #endif
 
-    #ifdef ESP32
-        #include <BLEDevice.h>
-        #include <BLEServer.h>
-        #include <BLEUtils.h>
-        #include <BLE2902.h>
-    #endif
-
     //#define SHELLMINATOR_USE_BLE
     //#include "BLEProperty.h"
     //#include "BLECharacteristic.h"
     //#include "BLEService.h"
 
-    #ifdef SHELLMINATOR_USE_BLE
+    #if SHELLMINATOR_USE_BLE
+
+        #ifdef ESP32
+            #include <BLEDevice.h>
+            #include <BLEServer.h>
+            #include <BLEUtils.h>
+            #include <BLE2902.h>
+        #endif
 
         #if defined( ARDUINO_ARCH_NRF52840 ) || defined( ARDUINO_UNOWIFIR4 )
             #include <ArduinoBLE.h>
