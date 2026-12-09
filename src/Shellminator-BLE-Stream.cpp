@@ -37,7 +37,7 @@ SOFTWARE.
 //#include "BLECharacteristic.h"
 
 
-#ifdef SHELLMINATOR_USE_BLE
+#if SHELLMINATOR_USE_BLE
 
     #if defined( ARDUINO_ARCH_NRF52840 ) || defined( ARDUINO_UNOWIFIR4 )
         ShellminatorBleStream* ShellminatorBleStream::instance = NULL;

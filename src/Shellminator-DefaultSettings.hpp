@@ -45,8 +45,24 @@ SOFTWARE.
             #define SHELLMINATOR_USE_WIFI_CLIENT
         #endif
         
+        // SHELLMINATOR_USE_BLE can be forced from the build flags:
+        //   -DSHELLMINATOR_USE_BLE=1 -> always compile the BLE stream
+        //   -DSHELLMINATOR_USE_BLE=0 -> never compile it
+        // When it is not forced, it is enabled only if the toolchain really
+        // provides the ESP32 BLE API. Without this check the library does not
+        // build on ESP32 variants without Bluetooth (ESP32-S2) or on cores
+        // where BLEDevice.h is not shipped.
         #ifndef SHELLMINATOR_USE_BLE
-            #define SHELLMINATOR_USE_BLE
+            #define SHELLMINATOR_USE_BLE 0
+            #if defined(__has_include)
+                #if __has_include("sdkconfig.h")
+                    #include "sdkconfig.h"
+                #endif
+                #if defined(CONFIG_BT_ENABLED) && __has_include("BLEDevice.h")
+                    #undef SHELLMINATOR_USE_BLE
+                    #define SHELLMINATOR_USE_BLE 1
+                #endif
+            #endif
         #endif
 
         #ifndef SHELLMINATOR_BUFF_LEN
@@ -74,7 +90,7 @@ SOFTWARE.
 
         #if __has_include ( "ArduinoBLE.h" )
             #ifndef SHELLMINATOR_USE_BLE
-                #define SHELLMINATOR_USE_BLE
+                #define SHELLMINATOR_USE_BLE 1
             #endif
         #endif
 
@@ -98,7 +114,7 @@ SOFTWARE.
     #ifdef ARDUINO_ARCH_NRF52840
         #if __has_include ( "ArduinoBLE.h" )
             #ifndef SHELLMINATOR_USE_BLE
-                #define SHELLMINATOR_USE_BLE
+                #define SHELLMINATOR_USE_BLE 1
             #endif
         #endif
 
